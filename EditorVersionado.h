@@ -5,6 +5,12 @@
 #include <string>
 #include <vector>
 
+<<<<<<< HEAD
+=======
+// Incluya aquí los headers que necesite
+
+
+>>>>>>> 94645f3bb41bcd6e851c367688b556c850a6a756
 using std::map;
 using std::set;
 using std::string;

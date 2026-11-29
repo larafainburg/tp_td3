@@ -82,7 +82,11 @@ void EditorVersionado::insertar_palabra(const string& palabra, int pos) {
 
 void EditorVersionado::borrar_palabra(int pos) {
 	string palabra_borrada = _palabras[pos];
+<<<<<<< HEAD
 	for (int i = pos; i < (int)_palabras.size() - 1; i++) {
+=======
+	for (int i = pos; i < _palabras.size() - 1; i++) {
+>>>>>>> 94645f3bb41bcd6e851c367688b556c850a6a756
 		_palabras[i] = _palabras[i+1];
 	}
 	_palabras.pop_back();
@@ -153,6 +157,7 @@ int EditorVersionado::rehacer() {
 //complejidad O(P)
 
 int EditorVersionado::ir_a_version(int ver) {
+<<<<<<< HEAD
 	if (!_versiones[ver].nombre.empty()) {
 		_palabras = _texto_de_version[ver];
 
@@ -174,11 +179,29 @@ int EditorVersionado::ir_a_version(int ver) {
 			pos_resultado = rehacer();
 		}
 		return pos_resultado;
+=======
+	int pos_resultado;
+	if (ver < _version_actual) {
+		pos_resultado = _versiones[ver + 1].pos;
+	} else {
+		pos_resultado = _versiones[ver].pos;
+>>>>>>> 94645f3bb41bcd6e851c367688b556c850a6a756
 	}
+
+	if (!_versiones[ver].nombre.empty()) {
+		_palabras = _texto_de_version[ver];
+		_version_actual = ver;
+	} else {
+		while (_version_actual > ver) deshacer();
+		while (_version_actual < ver) rehacer();
+	}
+
+	return pos_resultado;
 }
 // Complejidad:
 // Versión con nombre: O(log V + P_MAX). Buscar rn el map es O(log V) y copiarla es O(P_MAX).
 // Versión sin nombre: O(P_MAX * V). Hace a lo sumo V llamadas a deshacer / rehacer, cada una O(P) <= O(P_MAX).
+
 
 int EditorVersionado::ir_a_version_con_nombre(const string & nombre) {
 	return ir_a_version(_version_de_nombre[nombre]);
@@ -263,5 +286,9 @@ void EditorVersionado::guardar_archivo(const string &archivo,
 		if (!v.nombre.empty()) ver << " " << v.nombre;
 		ver << "\n";
 	}
+<<<<<<< HEAD
 }
 //complejidad O(V * P_MAX)
+=======
+}
+>>>>>>> 94645f3bb41bcd6e851c367688b556c850a6a756
